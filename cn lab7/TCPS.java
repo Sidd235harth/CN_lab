@@ -10,39 +10,39 @@ import java.net.Socket;
 public class TCPS {
     public static final int PORT = 4000;
 
-    public static void main(String[] args) {
-        try (ServerSocket serverSocket = new ServerSocket(PORT)) {
+    public static void main(String[] args) { // args = arguments
+        try (ServerSocket ss = new ServerSocket(PORT)) { // ss = serverSocket
             System.out.println("Server ready for connection on port " + PORT);
 
             try (
-                Socket clientSocket = serverSocket.accept();
-                BufferedReader in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-                PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true)
+                Socket cs = ss.accept(); // cs = clientSocket
+                BufferedReader in = new BufferedReader(new InputStreamReader(cs.getInputStream())); // in = input stream reader
+                PrintWriter out = new PrintWriter(cs.getOutputStream(), true) // out = output stream writer
             ) {
-                System.out.println("Connection established with " + clientSocket.getInetAddress() + ":" + clientSocket.getPort());
+                System.out.println("Connection established with " + cs.getInetAddress() + ":" + cs.getPort());
 
-                String fileName = in.readLine();
-                if (fileName == null || fileName.trim().isEmpty()) {
+                String fn = in.readLine(); // fn = fileName
+                if (fn == null || fn.trim().isEmpty()) {
                     out.println("ERROR: No filename received.");
                     return;
                 }
 
-                fileName = fileName.trim();
-                File file = new File(fileName);
+                fn = fn.trim();
+                File f = new File(fn); // f = file
 
-                if (!file.exists() || !file.isFile()) {
-                    out.println("ERROR: File '" + fileName + "' not found on server.");
+                if (!f.exists() || !f.isFile()) {
+                    out.println("ERROR: File '" + fn + "' not found on server.");
                     return;
                 }
 
-                try (BufferedReader fileReader = new BufferedReader(new FileReader(file))) {
-                    String line;
-                    while ((line = fileReader.readLine()) != null) {
-                        out.println(line);
+                try (BufferedReader fr = new BufferedReader(new FileReader(f))) { // fr = fileReader
+                    String ln; // ln = line
+                    while ((ln = fr.readLine()) != null) {
+                        out.println(ln);
                     }
                 }
             }
-        } catch (IOException e) {
+        } catch (IOException e) { // e = exception
             System.out.println("Server error: " + e.getMessage());
         }
     }
