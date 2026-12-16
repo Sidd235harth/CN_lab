@@ -11,9 +11,9 @@ public class TCPC {
     public static void main(String[] args) { // args = arguments
         try (
             Socket s = new Socket(HOST, PORT); // s = socket
-            BufferedReader kb = new BufferedReader(new InputStreamReader(System.in)); // kb = keyboard
+            BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream())); // in = input stream reader
             PrintWriter out = new PrintWriter(s.getOutputStream(), true); // out = output stream writer
-            BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream())) // in = input stream reader
+            BufferedReader kb = new BufferedReader(new InputStreamReader(System.in)) // kb = keyboard
         ) {
             System.out.print("Enter the filename: ");
             String fn = kb.readLine(); // fn = fileName
