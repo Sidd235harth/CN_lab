@@ -98,12 +98,12 @@ public class RSA {
         // Step 4 & 5: Choose public exponent e (1 < e < t, gcd(e, t) == 1) and compute private exponent d
         e = -1;
         d = -1;
-        for (int candidateE = 2; candidateE < t; candidateE++) {
-            if (gcd(candidateE, t) == 1) {
-                int candidateD = modInverse(candidateE, t);
-                if (candidateD != -1 && candidateD != candidateE) {
-                    e = candidateE;
-                    d = candidateD;
+        for (int cE = 2; cE < t; cE++) {
+            if (gcd(cE, t) == 1) {
+                int cD = modInverse(cE, t);
+                if (cD != -1 && cD != cE) {
+                    e = cE;
+                    d = cD;
                     break;
                 }
             }
