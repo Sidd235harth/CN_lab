@@ -107,7 +107,7 @@ public class Leaky {
     // =========================================================================
     public static void main(String[] args) {
         Leaky le = new Leaky();                // le: instance of the Leaky class
-        Scanner in = new Scanner(System.in);   // in: Input scanner reading from the keyboard
+        Scanner sc = new Scanner(System.in);   // sc: Scanner reading input from the keyboard
         Generating g = le.new Generating();    // g: Generating thread instance
         Leaking l = le.new Leaking();          // l: Leaking thread instance
 
@@ -123,8 +123,8 @@ public class Leaky {
         l.start();
 
         // Wait until the user presses Enter, then signal threads to stop
-        if (in.hasNextLine()) {
-            in.nextLine();
+        if (sc.hasNextLine()) {
+            sc.nextLine();
         }
         le.stopped = true;
 
@@ -135,6 +135,6 @@ public class Leaky {
         } catch (InterruptedException e) { // e: caught Exception
             Thread.currentThread().interrupt();
         }
-        in.close();
+        sc.close();
     }
 }
